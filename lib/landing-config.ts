@@ -18,8 +18,8 @@ export type LandingConfig = {
 //
 // Pixel IDs are public browser identifiers, not access tokens.
 export const LANDING_PAGES: Record<string, LandingConfig> = {
-  57ACSE2: {
-    slug: "57ACSE2",
+  QlAdDE2: {
+    slug: "QlAdDE2",
     pixelId: "2116887169708075",
     title: "HirePro Türkiye | Esnek Online İş Fırsatları",
     description:
