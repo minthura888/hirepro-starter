@@ -9,28 +9,29 @@ const BOT_USERNAME =
   process.env.NEXT_PUBLIC_BOT_USERNAME || "applyyourjob_bot";
 
 const COUNTRIES = [
-  { iso: "tr", name: "Türkiye", dial: "+90", flag: "🇹🇷" },
-  { iso: "de", name: "Almanya", dial: "+49", flag: "🇩🇪" },
-  { iso: "pl", name: "Polonya", dial: "+48", flag: "🇵🇱" },
-  { iso: "sy", name: "Suriye", dial: "+963", flag: "🇸🇾" },
-  { iso: "in", name: "Hindistan", dial: "+91", flag: "🇮🇳" },
-  { iso: "us", name: "ABD / Kanada", dial: "+1", flag: "🇺🇸" },
-  { iso: "my", name: "Malezya", dial: "+60", flag: "🇲🇾" },
-  { iso: "id", name: "Endonezya", dial: "+62", flag: "🇮🇩" },
-  { iso: "ph", name: "Filipinler", dial: "+63", flag: "🇵🇭" },
-  { iso: "vn", name: "Vietnam", dial: "+84", flag: "🇻🇳" },
-  { iso: "th", name: "Tayland", dial: "+66", flag: "🇹🇭" },
-  { iso: "mm", name: "Myanmar", dial: "+95", flag: "🇲🇲" },
-  { iso: "bd", name: "Bangladeş", dial: "+880", flag: "🇧🇩" },
-  { iso: "pk", name: "Pakistan", dial: "+92", flag: "🇵🇰" },
-  { iso: "np", name: "Nepal", dial: "+977", flag: "🇳🇵" },
-  { iso: "lk", name: "Sri Lanka", dial: "+94", flag: "🇱🇰" },
-  { iso: "au", name: "Avustralya", dial: "+61", flag: "🇦🇺" },
-  { iso: "za", name: "Güney Afrika", dial: "+27", flag: "🇿🇦" },
-  { iso: "fr", name: "Fransa", dial: "+33", flag: "🇫🇷" },
-  { iso: "gb", name: "Birleşik Krallık", dial: "+44", flag: "🇬🇧" },
-  { iso: "ae", name: "Birleşik Arap Emirlikleri", dial: "+971", flag: "🇦🇪" },
-  { iso: "sg", name: "Singapur", dial: "+65", flag: "🇸🇬" },
+  { iso: "eg", name: "مصر", dial: "+20", flag: "🇪🇬" },
+  { iso: "tr", name: "تركيا", dial: "+90", flag: "🇹🇷" },
+  { iso: "de", name: "ألمانيا", dial: "+49", flag: "🇩🇪" },
+  { iso: "pl", name: "بولندا", dial: "+48", flag: "🇵🇱" },
+  { iso: "sy", name: "سوريا", dial: "+963", flag: "🇸🇾" },
+  { iso: "in", name: "الهند", dial: "+91", flag: "🇮🇳" },
+  { iso: "us", name: "الولايات المتحدة / كندا", dial: "+1", flag: "🇺🇸" },
+  { iso: "my", name: "ماليزيا", dial: "+60", flag: "🇲🇾" },
+  { iso: "id", name: "إندونيسيا", dial: "+62", flag: "🇮🇩" },
+  { iso: "ph", name: "الفلبين", dial: "+63", flag: "🇵🇭" },
+  { iso: "vn", name: "فيتنام", dial: "+84", flag: "🇻🇳" },
+  { iso: "th", name: "تايلاند", dial: "+66", flag: "🇹🇭" },
+  { iso: "mm", name: "ميانمار", dial: "+95", flag: "🇲🇲" },
+  { iso: "bd", name: "بنغلاديش", dial: "+880", flag: "🇧🇩" },
+  { iso: "pk", name: "باكستان", dial: "+92", flag: "🇵🇰" },
+  { iso: "np", name: "نيبال", dial: "+977", flag: "🇳🇵" },
+  { iso: "lk", name: "سريلانكا", dial: "+94", flag: "🇱🇰" },
+  { iso: "au", name: "أستراليا", dial: "+61", flag: "🇦🇺" },
+  { iso: "za", name: "جنوب أفريقيا", dial: "+27", flag: "🇿🇦" },
+  { iso: "fr", name: "فرنسا", dial: "+33", flag: "🇫🇷" },
+  { iso: "gb", name: "المملكة المتحدة", dial: "+44", flag: "🇬🇧" },
+  { iso: "ae", name: "الإمارات العربية المتحدة", dial: "+971", flag: "🇦🇪" },
+  { iso: "sg", name: "سنغافورة", dial: "+65", flag: "🇸🇬" },
 ];
 
 const isMobile = () =>
@@ -38,7 +39,10 @@ const isMobile = () =>
     typeof navigator === "undefined" ? "" : navigator.userAgent
   );
 
-const onlyDigits = (value: string) => value.replace(/\D+/g, "");
+const westernDigits = (value: string) => value.replace(/[٠-٩۰-۹]/g, (digit) =>
+  String(digit.charCodeAt(0) - (digit >= "۰" ? 0x06f0 : 0x0660))
+);
+const onlyDigits = (value: string) => westernDigits(value).replace(/\D+/g, "");
 
 const normalizeLocalPhone = (dial: string, value: string) => {
   const countryCode = onlyDigits(dial);
@@ -124,11 +128,13 @@ export default function ApplicationForm() {
     setError(null);
     const ageNum = Number(age || "0");
 
-    if (!name.trim()) return setError("Lütfen adınızı girin.");
+    if (!name.trim()) return setError("يرجى إدخال اسمك.");
     if (!phoneE164)
-      return setError("Lütfen Telegram'da kullandığınız telefon numarasını girin.");
+      return setError("يرجى إدخال رقم الهاتف المستخدم في تيليجرام.");
+    if (selectedCountry.iso === "eg" && !/^1[0125]\d{8}$/.test(phoneLocalNumber))
+      return setError("يرجى إدخال رقم هاتف محمول مصري صحيح.");
     if (!ageNum || ageNum < 23 || ageNum > 99)
-      return setError("Lütfen geçerli bir yaş girin. Yaş aralığı 23–99 olmalıdır.");
+      return setError("يرجى إدخال عمر صحيح بين 23 و99 عامًا.");
 
     const payload = {
       name: name.trim(),
@@ -151,7 +157,7 @@ export default function ApplicationForm() {
       });
       const data = (await response.json().catch(() => null)) as LeadApiResponse | null;
       if (!response.ok || !data?.ok) {
-        throw new Error(data?.error || "Başvuru kaydedilemedi.");
+        throw new Error(data?.error || "تعذّر حفظ الطلب.");
       }
 
       setSubmittedIsNew(data.isNew === true);
@@ -161,7 +167,7 @@ export default function ApplicationForm() {
       setSaving(false);
     } catch {
       setSaving(false);
-      setError("Başvurunuz kaydedilemedi. Lütfen tekrar deneyin.");
+      setError("تعذّر حفظ طلبك. يرجى المحاولة مرة أخرى.");
     }
   };
 
@@ -218,13 +224,13 @@ export default function ApplicationForm() {
     <form id="apply" onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl scroll-mt-20">
       <div className="rounded-2xl border border-[#ecd8cf] bg-white p-4 shadow-xl shadow-orange-100/50 sm:p-6">
         <div className="mb-4 rounded-xl border border-[#f0c8b4] bg-[#fff2eb] px-3.5 py-2.5 text-xs leading-relaxed text-[#8a5c48] sm:px-4 sm:py-3 sm:text-sm">
-          İşe alım ekibimiz seçilen adaylarla Telegram üzerinden iletişim kurar. Telegram hesabınıza bağlı bir telefon numarası kullanın.
+          يتواصل فريق التوظيف مع المتقدمين المختارين عبر تيليجرام. استخدم رقم الهاتف المرتبط بحسابك على تيليجرام.
         </div>
 
-        <label className="block text-sm font-semibold text-[#4d3730]">* Ad Soyad</label>
-        <input type="text" placeholder="Adınızı girin" value={name} disabled={submitted} onChange={(e) => setName(e.target.value)} className={fieldClass} />
+        <label className="block text-sm font-semibold text-[#4d3730]">* الاسم بالكامل</label>
+        <input type="text" placeholder="أدخل اسمك" value={name} disabled={submitted} onChange={(e) => setName(e.target.value)} className={fieldClass} />
 
-        <label className="mt-4 block text-sm font-semibold text-[#4d3730]">* Telegram telefon numarası</label>
+        <label className="mt-4 block text-sm font-semibold text-[#4d3730]">* رقم هاتف تيليجرام</label>
         <div className="mt-1.5 grid grid-cols-[0.95fr_1.05fr] gap-2 sm:grid-cols-10 sm:gap-3">
           <select
             value={selectedCountry.iso}
@@ -236,26 +242,26 @@ export default function ApplicationForm() {
               <option key={country.iso} value={country.iso}>{country.flag} {country.name} · {country.dial}</option>
             ))}
           </select>
-          <input type="tel" inputMode="numeric" placeholder="Telefon numaranızı girin" value={phone} disabled={submitted} onChange={(e) => setPhone(e.target.value)} className="h-11 min-w-0 rounded-xl border border-[#e8cfc3] bg-white px-2.5 text-sm text-[#3f2d28] placeholder:text-[#b29b91] shadow-sm transition focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-6 sm:h-12 sm:px-3" />
+          <input type="tel" dir="ltr" inputMode="tel" placeholder="أدخل رقم هاتفك" value={phone} disabled={submitted} onChange={(e) => setPhone(e.target.value)} className="h-11 min-w-0 rounded-xl border border-[#e8cfc3] bg-white px-2.5 text-sm text-[#3f2d28] placeholder:text-[#b29b91] shadow-sm transition focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-6 sm:h-12 sm:px-3" />
         </div>
         <p className="mt-1.5 text-[11px] text-[#8a756e] sm:text-xs">
-          Bu numara Telegram doğrulaması için kullanılacaktır:&nbsp;
-          <strong className="text-[#5a4038]">{phoneE164 || "—"}</strong>
+          سيتم استخدام هذا الرقم للتحقق عبر تيليجرام:&nbsp;
+          <strong dir="ltr" className="text-[#5a4038]">{phoneE164 || "—"}</strong>
         </p>
 
-        <label className="mt-4 block text-sm font-semibold text-[#4d3730]">* Cinsiyet</label>
+        <label className="mt-4 block text-sm font-semibold text-[#4d3730]">* النوع</label>
         <div className="mt-2 flex flex-wrap items-center gap-5 text-sm text-[#60473f]">
-          <label className="inline-flex items-center gap-2"><input type="radio" name="gender" checked={gender === "male"} disabled={submitted} onChange={() => setGender("male")} className="accent-[#f97316]" /><span>Erkek</span></label>
-          <label className="inline-flex items-center gap-2"><input type="radio" name="gender" checked={gender === "female"} disabled={submitted} onChange={() => setGender("female")} className="accent-[#f97316]" /><span>Kadın</span></label>
+          <label className="inline-flex items-center gap-2"><input type="radio" name="gender" checked={gender === "male"} disabled={submitted} onChange={() => setGender("male")} className="accent-[#f97316]" /><span>ذكر</span></label>
+          <label className="inline-flex items-center gap-2"><input type="radio" name="gender" checked={gender === "female"} disabled={submitted} onChange={() => setGender("female")} className="accent-[#f97316]" /><span>أنثى</span></label>
         </div>
 
-        <label className="mt-4 block text-sm font-semibold text-[#4d3730]">* Yaş</label>
-        <input type="number" min={23} max={99} placeholder="Yaşınızı girin" value={age} disabled={submitted} onChange={(e) => setAge(e.target.value)} className={fieldClass} />
+        <label className="mt-4 block text-sm font-semibold text-[#4d3730]">* العمر</label>
+        <input type="number" min={23} max={99} placeholder="أدخل عمرك" value={age} disabled={submitted} onChange={(e) => setAge(e.target.value)} className={fieldClass} />
 
         {!submitted && (
           <div className="mt-5 flex justify-center">
             <button type="submit" disabled={saving} className="btn-primary min-w-[220px] disabled:cursor-not-allowed disabled:opacity-60">
-              {saving ? "Kaydediliyor…" : "Başvuruyu gönder"}
+              {saving ? "جارٍ الحفظ…" : "إرسال الطلب"}
             </button>
           </div>
         )}
@@ -267,18 +273,18 @@ export default function ApplicationForm() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand)]" />
               <div>
-                <h3 className="m-0 text-base font-semibold text-[#3f2d28]">Başvurunuz başarıyla gönderildi</h3>
+                <h3 className="m-0 text-base font-semibold text-[#3f2d28]">تم إرسال طلبك بنجاح</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#76645e]">
-                  Bilgileriniz kaydedildi. Başvurunuza devam etmek için aşağıdaki düğmeyle Telegram'ı açın. Cihazınızda Telegram'ın yüklü olduğundan emin olun.
+                  تم حفظ بياناتك. لمتابعة طلبك افتح تيليجرام باستخدام الزر أدناه. تأكد من تثبيت تيليجرام على جهازك.
                 </p>
               </div>
             </div>
             <div className="mt-4 flex justify-center">
               <button type="button" onClick={handleTelegramContinue} className="btn-primary min-w-[250px] gap-2">
-                <Send className="h-4 w-4" /> Telegram'da devam et
+                <Send className="h-4 w-4" /> المتابعة عبر تيليجرام
               </button>
             </div>
-            <p className="mt-3 text-center text-xs text-[#8a756e]">Telegram yalnızca bu düğmeye bastığınızda açılır.</p>
+            <p className="mt-3 text-center text-xs text-[#8a756e]">لن يفتح تيليجرام إلا عند الضغط على هذا الزر.</p>
           </div>
         )}
       </div>

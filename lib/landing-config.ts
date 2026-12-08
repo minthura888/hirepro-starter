@@ -21,23 +21,23 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   QlAdDE2: {
     slug: "QlAdDE2",
     pixelId: "2116887169708075",
-    title: "HirePro Türkiye | Esnek Online İş Fırsatları",
+    title: "HirePro مصر — فرص عمل مرنة عبر الإنترنت",
     description:
-      "Türkiye'de esnek ve uzaktan online iş fırsatlarını keşfedin. Yarı zamanlı ve tam zamanlı seçenekleri inceleyin.",
+      "اكتشف فرص العمل المرن عن بُعد في مصر. تعرّف على خيارات الدوام الجزئي والكامل.",
   },
   DS2XJ63: {
     slug: "DS2XJ63",
     pixelId: "1034374378987277",
-    title: "HirePro Türkiye | Esnek Online İş Fırsatları",
+    title: "HirePro مصر — فرص عمل مرنة عبر الإنترنت",
     description:
-      "Türkiye'de esnek ve uzaktan online iş fırsatlarını keşfedin. Yarı zamanlı ve tam zamanlı seçenekleri inceleyin.",
+      "اكتشف فرص العمل المرن عن بُعد في مصر. تعرّف على خيارات الدوام الجزئي والكامل.",
   },
   Tr004: {
     slug: "Tr004",
     pixelId: "2054700951850488",
-    title: "HirePro Türkiye | Esnek Online İş Fırsatları",
+    title: "HirePro مصر — فرص عمل مرنة عبر الإنترنت",
     description:
-      "Türkiye'de esnek ve uzaktan online iş fırsatlarını keşfedin. Yarı zamanlı ve tam zamanlı seçenekleri inceleyin.",
+      "اكتشف فرص العمل المرن عن بُعد في مصر. تعرّف على خيارات الدوام الجزئي والكامل.",
   },
 };
 
@@ -74,8 +74,8 @@ export function metadataForLanding(config: LandingConfig): Metadata {
       title: config.title,
       description: config.description,
       url,
-      siteName: "HirePro Türkiye",
-      locale: "tr_TR",
+      siteName: "HirePro مصر",
+      locale: "ar_EG",
       type: "website",
       ...(config.ogImage ? { images: [{ url: config.ogImage }] } : {}),
     },

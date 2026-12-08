@@ -52,3 +52,9 @@
   .nav-link { @apply text-[#7e6a63] hover:text-[var(--brand)] hover:no-underline; }
   .footer-link { @apply text-[#8a756e] hover:text-[var(--brand)] hover:no-underline; }
 }
+
+/* Arabic localization: retain the existing palette and spacing. */
+html[dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }
+html[dir="rtl"] .tracking-tight,
+html[dir="rtl"] .tracking-widest,
+html[dir="rtl"] [class*="tracking-["] { letter-spacing: normal; }
